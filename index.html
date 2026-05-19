@@ -3,29 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LumiFetch | Pro Extractor</title>
+    <title>LumiFetch | Custom Backend Extractor</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: { sans: ['Inter', 'sans-serif'], }
-                }
-            }
-        }
-    </script>
     <style>
         body {
             background-color: #0f172a;
-            background-image: 
-                radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.15) 0px, transparent 50%),
-                radial-gradient(at 100% 100%, rgba(168, 85, 247, 0.15) 0px, transparent 50%);
+            background-image: radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.15) 0px, transparent 50%), radial-gradient(at 100% 100%, rgba(168, 85, 247, 0.15) 0px, transparent 50%);
             background-attachment: fixed;
             color: #f8fafc;
+            font-family: 'Inter', sans-serif;
         }
         .apple-glass {
             background: rgba(30, 41, 59, 0.4);
@@ -51,10 +40,10 @@
         
         <div class="text-center space-y-2 mb-8">
             <div class="inline-flex items-center justify-center p-3 bg-blue-500/10 text-blue-400 rounded-2xl mb-2 border border-blue-500/20">
-                <i data-lucide="zap" class="w-6 h-6"></i>
+                <i data-lucide="server" class="w-6 h-6"></i>
             </div>
             <h1 class="text-3xl font-extrabold tracking-tight text-white">LumiFetch</h1>
-            <p class="text-slate-400 font-medium text-sm">High-retention media extraction.</p>
+            <p class="text-slate-400 font-medium text-sm">Powered by Custom Private Backend</p>
         </div>
 
         <div class="w-full apple-glass rounded-[2rem] p-6 md:p-8 relative overflow-hidden">
@@ -91,17 +80,13 @@
         lucide.createIcons();
 
         let currentFormat = 'mp4';
+        // 🟢 POINTING DIRECTLY TO YOUR RENDER SERVER
+        const MY_BACKEND = 'https://lumifetch-backend.onrender.com'; 
+
         const submitBtn = document.getElementById('submit-btn');
         const btnText = document.getElementById('btn-text');
         const btnIcon = document.getElementById('btn-icon');
         const statusBox = document.getElementById('status-box');
-
-        // The Fallback Network: If one server goes down or blocks mobile, it jumps to the next.
-        const extractorServers = [
-            "https://api.cobalt.tools/",
-            "https://cobalt-api.kwiatekm.moe/",
-            "https://cobalt.qwy2.dev/"
-        ];
 
         function setFormat(format) {
             currentFormat = format;
@@ -110,12 +95,10 @@
         }
 
         function showStatus(message, isError = false) {
-            statusBox.classList.remove('hidden', 'bg-red-500/10', 'border-red-500/20', 'text-red-400', 'bg-blue-500/10', 'border-blue-500/20', 'text-blue-400', 'bg-amber-500/10', 'border-amber-500/20', 'text-amber-400');
+            statusBox.classList.remove('hidden', 'bg-red-500/10', 'border-red-500/20', 'text-red-400', 'bg-blue-500/10', 'border-blue-500/20', 'text-blue-400');
             statusBox.textContent = message;
             if (isError) {
                 statusBox.classList.add('bg-red-500/10', 'border-red-500/20', 'text-red-400');
-            } else if (message.includes("Trying backup server")) {
-                statusBox.classList.add('bg-amber-500/10', 'border-amber-500/20', 'text-amber-400');
             } else {
                 statusBox.classList.add('bg-blue-500/10', 'border-blue-500/20', 'text-blue-400');
             }
@@ -125,63 +108,47 @@
             e.preventDefault();
             
             const url = document.getElementById('media-url').value.trim();
-            const isAudio = currentFormat === 'mp3';
             
             submitBtn.disabled = true;
             submitBtn.classList.add('opacity-70');
-            btnText.textContent = "Extracting...";
+            btnText.textContent = "Server Extracting...";
             btnIcon.setAttribute('data-lucide', 'loader-2');
             btnIcon.classList.add('animate-spin');
             lucide.createIcons();
             statusBox.classList.add('hidden');
 
-            let success = false;
+            try {
+                // Wakes up your free render server just in case it was asleep
+                await fetch(`${MY_BACKEND}/health`).catch(()=>console.log("Waking server"));
 
-            // Loop through our servers until one successfully provides the download
-            for (let i = 0; i < extractorServers.length; i++) {
-                if (i > 0) showStatus(`Server 1 busy. Trying backup server ${i}...`);
-                
-                try {
-                    const response = await fetch(extractorServers[i], {
-                        method: "POST",
-                        headers: {
-                            "Accept": "application/json",
-                            "Content-Type": "application/json"
-                        },
-                        body: JSON.stringify({
-                            url: url,
-                            isAudioOnly: isAudio,
-                            videoQuality: "1080"
-                        })
-                    });
+                // Call YOUR backend, not the API directly
+                const response = await fetch(`${MY_BACKEND}/api/extract`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ url: url, format: currentFormat })
+                });
 
-                    if (!response.ok) continue; // If server fails, jump to the next one in the loop
+                const data = await response.json();
 
-                    const data = await response.json();
-
-                    if (data.url) {
-                        showStatus("Extraction successful! Starting download...");
-                        window.location.href = data.url; // Trigger actual download
-                        success = true;
-                        break; // Stop looking for servers!
-                    }
-                } catch (err) {
-                    console.log(`Server ${i} failed, trying next...`);
-                    continue; // "Failed to fetch" caught here, moves to next server
+                if (!response.ok) {
+                    throw new Error(data.error || "Your backend failed to extract this link.");
                 }
-            }
 
-            if (!success) {
-                showStatus("All extractor servers are currently busy or your browser blocked the request. Try again in a moment.", true);
-            }
+                if (data.downloadUrl) {
+                    showStatus(`Success! Downloading ${data.format} file...`);
+                    window.location.href = data.downloadUrl; 
+                }
 
-            // Reset UI
-            submitBtn.disabled = false;
-            submitBtn.classList.remove('opacity-70');
-            btnText.textContent = "Download Now";
-            btnIcon.setAttribute('data-lucide', 'arrow-down-to-line');
-            btnIcon.classList.remove('animate-spin');
-            lucide.createIcons();
+            } catch (err) {
+                showStatus(err.message, true);
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('opacity-70');
+                btnText.textContent = "Download Now";
+                btnIcon.setAttribute('data-lucide', 'arrow-down-to-line');
+                btnIcon.classList.remove('animate-spin');
+                lucide.createIcons();
+            }
         }
     </script>
 </body>
