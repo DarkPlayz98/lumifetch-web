@@ -1,38 +1,21 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LumiFetch | Premium Audio & Video Extractor</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
+    <script src="[https://unpkg.com/lucide@latest](https://unpkg.com/lucide@latest)"></script>
+    <link href="[https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap](https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap)" rel="stylesheet">
     
     <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'sans-serif'],
-                    },
+                    fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'], },
                     colors: {
-                        brand: {
-                            50: '#f0f7ff',
-                            100: '#e0effe',
-                            200: '#b9ddfd',
-                            500: '#0084ff',
-                            600: '#0070df',
-                            700: '#005cb8',
-                            900: '#0c2340',
-                        },
-                        emerald: {
-                            500: '#10b981',
-                            600: '#059669',
-                        }
+                        brand: { 50: '#f0f7ff', 100: '#e0effe', 200: '#b9ddfd', 500: '#0084ff', 600: '#0070df', 700: '#005cb8', 900: '#0c2340', },
+                        emerald: { 500: '#10b981', 600: '#059669', }
                     }
                 }
             }
@@ -62,7 +45,6 @@
 </head>
 <body class="min-h-screen text-slate-800 flex flex-col justify-between">
 
-    <!-- Header / Navbar -->
     <header class="w-full max-w-6xl mx-auto px-6 py-5 flex justify-between items-center">
         <div class="flex items-center gap-3">
             <div class="bg-gradient-to-tr from-brand-600 to-blue-400 text-white p-2.5 rounded-2xl shadow-lg shadow-brand-500/20">
@@ -75,19 +57,14 @@
         </div>
 
         <div class="flex items-center gap-4">
-            <span class="hidden sm:inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-600 text-xs font-bold px-3 py-1.5 rounded-full border border-emerald-100">
+            <span class="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-600 text-xs font-bold px-3 py-1.5 rounded-full border border-emerald-100">
                 <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Service Operational
             </span>
-            <button onclick="openModal('api-modal')" class="text-xs font-bold text-slate-500 hover:text-brand-600 transition-colors flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200/80 px-4 py-2.5 rounded-xl">
-                <i data-lucide="settings-2" class="w-4 h-4"></i> Setup Server URL
-            </button>
         </div>
     </header>
 
-    <!-- Main Content Container -->
     <main class="flex-grow flex flex-col items-center justify-center px-4 py-8 max-w-4xl w-full mx-auto">
         
-        <!-- Hero Section -->
         <div class="text-center mb-8">
             <h1 class="text-4xl md:text-5xl font-black text-brand-900 tracking-tight leading-tight mb-3">
                 Download Media in <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-blue-500">Pure Quality</span>
@@ -97,12 +74,8 @@
             </p>
         </div>
 
-        <!-- Interactive Extractor Card -->
         <div class="w-full premium-card rounded-3xl p-6 md:p-8 mb-6">
-            
-            <!-- Quality & Format Tabs -->
             <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-6 border-b border-slate-100">
-                <!-- Media Type -->
                 <div class="flex bg-slate-100 p-1 rounded-2xl w-full sm:w-auto">
                     <button id="tab-mp4" onclick="setFormat('mp4')" class="format-tab active flex-1 sm:flex-initial flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl text-xs font-bold tracking-wide uppercase transition-all duration-200">
                         <i data-lucide="video" class="w-4 h-4"></i> MP4 Video
@@ -111,50 +84,35 @@
                         <i data-lucide="music" class="w-4 h-4"></i> MP3 Audio
                     </button>
                 </div>
-
-                <!-- Quality Preset Selector -->
                 <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
                     <label class="text-xs font-bold text-slate-400 uppercase tracking-wider">Quality:</label>
                     <select id="quality-preset" class="bg-slate-100 border-none outline-none text-xs font-bold text-slate-700 rounded-xl px-3 py-2 cursor-pointer hover:bg-slate-200/70 transition-colors">
                         <option value="best">Best Quality (Original)</option>
                         <option value="1080p">1080p Full HD</option>
                         <option value="720p">720p HD</option>
-                        <option value="320">320kbps Audio (Ultra)</option>
                     </select>
                 </div>
             </div>
 
-            <!-- Main Input Form -->
             <form id="extract-form" class="space-y-4">
                 <div class="relative flex items-center">
                     <div id="platform-icon-container" class="absolute left-4 text-slate-400 transition-colors">
                         <i data-lucide="link-2" class="w-5 h-5"></i>
                     </div>
                     <input 
-                        type="url" 
-                        id="media-url" 
-                        required
+                        type="url" id="media-url" required
                         placeholder="Paste YouTube, Instagram, or Facebook link..."
                         class="w-full pl-12 pr-4 py-4 md:py-5 bg-white border border-slate-200 rounded-2xl text-base outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-100 transition-all font-medium placeholder:text-slate-300 shadow-sm"
                         oninput="detectPlatform()"
                     >
                 </div>
-                
                 <button type="submit" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-4 rounded-2xl flex items-center justify-center gap-2 shadow-lg shadow-brand-600/10 transition-all transform active:scale-[0.98]">
                     <span>Start Extraction</span>
                     <i data-lucide="arrow-right" class="w-5 h-5"></i>
                 </button>
             </form>
-
-            <!-- Supported Platforms Indicator -->
-            <div class="mt-5 flex justify-center items-center gap-6 text-[11px] font-bold text-slate-400 uppercase tracking-wider">
-                <span class="flex items-center gap-1.5"><i data-lucide="youtube" class="w-4 h-4 text-red-500"></i> YouTube</span>
-                <span class="flex items-center gap-1.5"><i data-lucide="instagram" class="w-4 h-4 text-pink-500"></i> Instagram</span>
-                <span class="flex items-center gap-1.5"><i data-lucide="facebook" class="w-4 h-4 text-blue-600"></i> Facebook</span>
-            </div>
         </div>
 
-        <!-- Extraction Loader State -->
         <div id="loader-card" class="hidden w-full bg-white border border-slate-100 rounded-3xl p-8 text-center shadow-md">
             <div class="relative w-16 h-16 mx-auto mb-4">
                 <div class="absolute inset-0 border-4 border-brand-100 rounded-full"></div>
@@ -164,27 +122,18 @@
             <p class="text-xs text-slate-400 mt-1">Downloading remote manifest file securely</p>
         </div>
 
-        <!-- Success Results & AI Suite Container -->
         <div id="result-card" class="hidden w-full space-y-6">
-            
-            <!-- Standard Video Preview & Save Card -->
             <div class="bg-white border border-slate-100 rounded-3xl p-6 shadow-md flex flex-col md:flex-row gap-6 items-center">
                 <div class="w-full md:w-52 aspect-video bg-slate-100 rounded-2xl overflow-hidden relative flex-shrink-0 border border-slate-100">
                     <img id="result-thumbnail" src="" alt="Thumbnail" class="w-full h-full object-cover">
-                    <span id="result-duration" class="absolute bottom-2.5 right-2.5 bg-slate-900/85 text-white font-bold text-[10px] px-2 py-1 rounded-md backdrop-blur-sm tracking-wide">0:00</span>
                 </div>
                 <div class="flex-grow text-center md:text-left space-y-3">
                     <div class="flex flex-wrap items-center justify-center md:justify-start gap-2">
-                        <span id="result-badge" class="bg-brand-50 text-brand-600 text-[10px] font-black px-2.5 py-1 rounded-md uppercase tracking-wider border border-brand-100">MP4 Video</span>
-                        <span id="result-platform" class="bg-slate-100 text-slate-600 text-[10px] font-black px-2.5 py-1 rounded-md uppercase tracking-wider">YouTube</span>
+                        <span id="result-badge" class="bg-brand-50 text-brand-600 text-[10px] font-black px-2.5 py-1 rounded-md uppercase tracking-wider border border-brand-100">FORMAT</span>
+                        <span id="result-platform" class="bg-slate-100 text-slate-600 text-[10px] font-black px-2.5 py-1 rounded-md uppercase tracking-wider">PLATFORM</span>
                     </div>
                     <h3 id="result-title" class="text-lg font-extrabold text-slate-900 line-clamp-2 leading-tight">Title</h3>
                     
-                    <div class="flex flex-wrap items-center justify-center md:justify-start gap-4 text-xs font-semibold text-slate-400">
-                        <span class="flex items-center gap-1"><i data-lucide="file-box" class="w-4 h-4"></i> Est. Size: <strong class="text-slate-700" id="result-size">--</strong></span>
-                        <span class="flex items-center gap-1"><i data-lucide="check-circle" class="w-4 h-4 text-emerald-500"></i> Safe Link verified</span>
-                    </div>
-
                     <div class="pt-2 flex flex-col sm:flex-row gap-2.5">
                         <button id="download-trigger-btn" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white font-bold py-3.5 px-6 rounded-xl flex items-center justify-center gap-2 transition-all shadow-md">
                             <i data-lucide="download-cloud" class="w-5 h-5"></i>
@@ -196,127 +145,138 @@
                     </div>
                 </div>
             </div>
-
-            <!-- Premium Feature: Gemini AI Studio Helper -->
-            <div class="premium-card rounded-3xl p-6 md:p-8 space-y-6">
-                <div class="flex items-center justify-between border-b border-slate-100 pb-4">
-                    <div class="flex items-center gap-2">
-                        <span class="p-1.5 bg-purple-100 text-purple-600 rounded-lg"><i data-lucide="wand-2" class="w-4 h-4"></i></span>
-                        <div>
-                            <h4 class="text-sm font-extrabold text-slate-900">LumiFetch Gemini AI Suite</h4>
-                            <p class="text-[11px] text-slate-400 font-bold uppercase tracking-wider">Powered by Gemini Flash</p>
-                        </div>
-                    </div>
-                    <span class="text-[10px] font-bold bg-purple-50 text-purple-600 border border-purple-100 px-2.5 py-1 rounded-md uppercase tracking-wide">Included Free</span>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                    <button onclick="runAi('caption')" class="flex items-center gap-2 px-4 py-3 bg-slate-50 hover:bg-brand-50 border border-slate-100 hover:border-brand-200 rounded-xl text-left transition-all group">
-                        <span class="p-1.5 bg-white text-slate-500 group-hover:text-brand-500 rounded-lg shadow-sm"><i data-lucide="hash" class="w-4 h-4"></i></span>
-                        <div>
-                            <span class="block text-xs font-bold text-slate-800">Insta/TikTok Caption</span>
-                            <span class="text-[9px] text-slate-400 font-medium">Viral hook + hashtags</span>
-                        </div>
-                    </button>
-                    <button onclick="runAi('summary')" class="flex items-center gap-2 px-4 py-3 bg-slate-50 hover:bg-brand-50 border border-slate-100 hover:border-brand-200 rounded-xl text-left transition-all group">
-                        <span class="p-1.5 bg-white text-slate-500 group-hover:text-brand-500 rounded-lg shadow-sm"><i data-lucide="align-left" class="w-4 h-4"></i></span>
-                        <div>
-                            <span class="block text-xs font-bold text-slate-800">Quick Summary</span>
-                            <span class="text-[9px] text-slate-400 font-medium">Core takeaway points</span>
-                        </div>
-                    </button>
-                    <button onclick="runAi('seo')" class="flex items-center gap-2 px-4 py-3 bg-slate-50 hover:bg-brand-50 border border-slate-100 hover:border-brand-200 rounded-xl text-left transition-all group">
-                        <span class="p-1.5 bg-white text-slate-500 group-hover:text-brand-500 rounded-lg shadow-sm"><i data-lucide="tag" class="w-4 h-4"></i></span>
-                        <div>
-                            <span class="block text-xs font-bold text-slate-800">SEO Tags & Title</span>
-                            <span class="text-[9px] text-slate-400 font-medium">Keywords for growth</span>
-                        </div>
-                    </button>
-                </div>
-
-                <!-- AI Output Box -->
-                <div id="ai-output-container" class="hidden space-y-3 bg-slate-50 p-4 border border-slate-100 rounded-2xl">
-                    <div class="flex items-center justify-between">
-                        <span class="text-[10px] font-bold text-purple-600 bg-purple-50 px-2 py-0.5 rounded-md uppercase tracking-wider" id="ai-status">Ai Generation Done</span>
-                        <button onclick="copyAiOutput()" class="text-xs font-bold text-slate-500 hover:text-brand-600 flex items-center gap-1 transition-colors">
-                            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy Text
-                        </button>
-                    </div>
-                    <div id="ai-result" class="text-xs text-slate-700 font-medium leading-relaxed whitespace-pre-line bg-white p-3.5 border border-slate-100 rounded-xl max-h-60 overflow-y-auto">
-                        Generating creative content...
-                    </div>
-                </div>
-            </div>
-
         </div>
-
     </main>
 
-    <!-- Footer -->
-    <footer class="w-full max-w-6xl mx-auto px-6 py-8 border-t border-slate-100 flex flex-col sm:flex-row justify-between items-center gap-4 text-slate-400 text-xs font-medium">
-        <p>LumiFetch © 2026. Built securely using open protocols. Zero ads, zero limiters.</p>
-        <div class="flex items-center gap-4">
-            <a href="#" class="hover:text-slate-600 transition-colors">Terms of Service</a>
-            <span class="text-slate-200">|</span>
-            <a href="#" class="hover:text-slate-600 transition-colors">Privacy Policy</a>
-        </div>
-    </footer>
-
-    <!-- Universal Backdrops and Modals -->
     <div id="modal-backdrop" class="fixed inset-0 bg-slate-950/40 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity flex items-center justify-center p-4">
-        
-        <!-- API Setup Config Modal -->
-        <div id="api-modal" class="hidden bg-white rounded-3xl shadow-2xl w-full max-w-md transform scale-95 opacity-0 transition-all overflow-hidden text-left border border-slate-100">
-            <div class="p-6 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
-                <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
-                    <i data-lucide="server" class="w-5 h-5 text-brand-600"></i> Backend Settings
-                </h3>
-                <button onclick="closeModal()" class="text-slate-400 hover:text-slate-700">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-            
-            <div class="p-6 space-y-4">
-                <p class="text-xs text-slate-500 leading-relaxed font-medium">
-                    To host LumiFetch to the public with your own private downloader engine (which hides all API credentials from users), input your hosted backend address below.
-                </p>
-                <div>
-                    <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">Self-Hosted Server Endpoint</label>
-                    <input 
-                        type="url" 
-                        id="api-url" 
-                        placeholder="e.g. https://your-server.onrender.com" 
-                        class="w-full px-4 py-3 border border-slate-200 rounded-xl text-xs outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 font-mono"
-                    >
-                </div>
-            </div>
-
-            <div class="p-4 bg-slate-50 border-t border-slate-100 flex justify-end gap-2.5">
-                <button onclick="closeModal()" class="px-4 py-2.5 text-xs text-slate-500 font-bold hover:bg-slate-200/50 rounded-xl transition-all">Cancel</button>
-                <button onclick="saveApiUrl()" class="px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl shadow-md shadow-brand-500/10 transition-all">Save Changes</button>
-            </div>
-        </div>
-
-        <!-- Custom Warning & Alert Modal -->
         <div id="alert-modal" class="hidden bg-white rounded-3xl shadow-2xl w-full max-w-sm transform scale-95 opacity-0 transition-all p-6 text-center border border-slate-100">
             <div id="alert-icon-container" class="w-14 h-14 rounded-2xl mx-auto flex items-center justify-center mb-4">
                 <i id="alert-icon" class="w-6 h-6"></i>
             </div>
             <h3 id="alert-title" class="text-lg font-extrabold text-slate-900 mb-1.5">Alert Title</h3>
-            <p id="alert-message" class="text-xs text-slate-500 mb-6 font-medium leading-relaxed">Alert Message</p>
+            <p id="alert-message" class="text-xs text-slate-500 mb-6 font-medium leading-relaxed overflow-hidden">Alert Message</p>
             <button onclick="closeModal()" class="w-full py-3 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold rounded-xl transition-all">
                 Dismiss
             </button>
         </div>
-
     </div>
 
-    <!-- Main Logic Operations -->
     <script>
-        // Init Lucide
         lucide.createIcons();
 
-        // App States
+        // 🟢 HARDCODED BACKEND LINK HERE
         const AppState = {
             format: 'mp4',
-            apiUrl: localStorage.getItem('lumifetch_server_url') || '',
+            apiUrl: '[https://lumifetch-backend.onrender.com](https://lumifetch-backend.onrender.com)' 
+        };
+
+        const mediaInput = document.getElementById('media-url');
+        const loaderCard = document.getElementById('loader-card');
+        const loaderTitle = document.getElementById('loader-title');
+        const resultCard = document.getElementById('result-card');
+        const modalBackdrop = document.getElementById('modal-backdrop');
+        const extractForm = document.getElementById('extract-form');
+        const iconContainer = document.getElementById('platform-icon-container');
+
+        function setFormat(targetFormat) {
+            AppState.format = targetFormat;
+            document.querySelectorAll('.format-tab').forEach(b => b.classList.remove('active'));
+            document.getElementById(`tab-${targetFormat}`).classList.add('active');
+            
+            const presetSelect = document.getElementById('quality-preset');
+            if(targetFormat === 'mp3') {
+                presetSelect.innerHTML = `<option value="320">320kbps Audio (Premium)</option><option value="192">192kbps Standard</option>`;
+            } else {
+                presetSelect.innerHTML = `<option value="best">Best Quality (Original)</option><option value="1080p">1080p Full HD</option><option value="720p">720p HD</option>`;
+            }
+        }
+
+        function detectPlatform() {
+            const val = mediaInput.value.toLowerCase().trim();
+            let iconName = "link-2"; let colorClass = "text-slate-400";
+            if (val.includes("youtube.com") || val.includes("youtu.be")) { iconName = "youtube"; colorClass = "text-red-500"; }
+            else if (val.includes("instagram.com")) { iconName = "instagram"; colorClass = "text-pink-500"; }
+            else if (val.includes("facebook.com") || val.includes("fb.watch")) { iconName = "facebook"; colorClass = "text-blue-600"; }
+            iconContainer.innerHTML = `<i data-lucide="${iconName}" class="w-5 h-5 ${colorClass}"></i>`;
+            lucide.createIcons();
+        }
+
+        extractForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const url = mediaInput.value.trim();
+            resultCard.classList.add('hidden');
+            loaderCard.classList.remove('hidden');
+            
+            try {
+                let platform = "YouTube";
+                if (url.includes('instagram.com')) platform = "Instagram";
+                if (url.includes('facebook.com') || url.includes('fb.watch')) platform = "Facebook";
+
+                loaderTitle.textContent = "Connecting to Render server...";
+                
+                const response = await fetch(`${AppState.apiUrl}/api/extract`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ url: url, format: AppState.format })
+                });
+
+                if (!response.ok) {
+                    const errData = await response.json().catch(() => ({}));
+                    throw new Error(errData.error || `Server Error: ${response.status}`);
+                }
+
+                const metadata = await response.json();
+                renderResults(metadata);
+            } catch (err) {
+                // This prints the exact bug on your phone screen!
+                showAlert('Extraction Error', err.message, 'alert-triangle', 'bg-red-50', 'text-red-500');
+            } finally {
+                loaderCard.classList.add('hidden');
+            }
+        });
+
+        function renderResults(data) {
+            document.getElementById('result-thumbnail').src = data.thumbnail;
+            document.getElementById('result-badge').textContent = `${data.format} FORMAT`;
+            document.getElementById('result-platform').textContent = data.platform;
+            document.getElementById('result-title').textContent = data.title;
+            
+            const triggerBtn = document.getElementById('download-trigger-btn');
+            triggerBtn.onclick = () => { window.location.href = data.downloadUrl; };
+
+            resultCard.classList.remove('hidden');
+        }
+
+        function resetApp() {
+            mediaInput.value = "";
+            detectPlatform();
+            resultCard.classList.add('hidden');
+        }
+
+        function openModal(id) {
+            modalBackdrop.classList.remove('hidden');
+            const inner = document.getElementById(id);
+            inner.classList.remove('hidden');
+            setTimeout(() => { modalBackdrop.classList.remove('opacity-0'); inner.classList.remove('scale-95', 'opacity-0'); }, 50);
+        }
+
+        function closeModal() {
+            modalBackdrop.classList.add('opacity-0');
+            document.querySelectorAll('#modal-backdrop > div').forEach(el => el.classList.add('scale-95', 'opacity-0'));
+            setTimeout(() => { modalBackdrop.classList.add('hidden'); document.querySelectorAll('#modal-backdrop > div').forEach(el => el.classList.add('hidden')); }, 250);
+        }
+
+        function showAlert(title, message, icon, bgClass, textClass) {
+            document.getElementById('alert-title').textContent = title;
+            document.getElementById('alert-message').textContent = message;
+            const badge = document.getElementById('alert-icon-container');
+            badge.className = `w-14 h-14 rounded-2xl mx-auto flex items-center justify-center mb-4 ${bgClass}`;
+            const ico = document.getElementById('alert-icon');
+            ico.setAttribute('data-lucide', icon);
+            ico.className = `w-6 h-6 ${textClass}`;
+            lucide.createIcons();
+            openModal('alert-modal');
+        }
+    </script>
+</body>
+</html>
