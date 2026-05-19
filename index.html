@@ -80,8 +80,8 @@
         lucide.createIcons();
 
         let currentFormat = 'mp4';
-        // 🟢 POINTING DIRECTLY TO YOUR RENDER SERVER
-        const MY_BACKEND = 'https://memphis-issues-yamaha-concerns.trycloudflare.com';
+                // 🟢 POINTING DIRECTLY TO YOUR TERMUX SERVER
+        const MY_BACKEND = 'https://dry-dolls-live.loca.lt'; 
         const submitBtn = document.getElementById('submit-btn');
         const btnText = document.getElementById('btn-text');
         const btnIcon = document.getElementById('btn-icon');
@@ -120,12 +120,16 @@
                 // Wakes up your free render server just in case it was asleep
                 await fetch(`${MY_BACKEND}/health`).catch(()=>console.log("Waking server"));
 
-                // Call YOUR backend, not the API directly
+                                // Call YOUR backend, not the API directly
                 const response = await fetch(`${MY_BACKEND}/api/extract`, {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'Bypass-Tunnel-Reminder': 'true' // 🟢 THIS DESTROYS THE WARNING PAGE
+                    },
                     body: JSON.stringify({ url: url, format: currentFormat })
                 });
+                
 
                 const data = await response.json();
 
