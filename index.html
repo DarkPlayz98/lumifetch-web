@@ -1,13 +1,39 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <meta http-equiv="refresh" content="0; url=https://3671efd802d78b.lhr.life" />
-    <title>Loading LumiFetch...</title>
-    <style>
-        body { background-color: #0f172a; color: #f8fafc; font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
-    </style>
-</head>
-<body>
-    <h3>Connecting to secure mobile server... 🚀</h3>
-</body>
-</html>
+        // 🟢 YOUR HIDDEN LHR.LIFE API LINK
+        const API_URL = 'https://7833ea60916eb1.lhr.life';
+        
+        async function download(e) {
+            e.preventDefault();
+            const btn = document.getElementById('btn');
+            const status = document.getElementById('status');
+            
+            btn.textContent = "Extracting...";
+            btn.disabled = true;
+            status.classList.add('hidden');
+
+            try {
+                const response = await fetch(`${API_URL}/api/extract`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ url: document.getElementById('url').value, format: format })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) throw new Error(data.error);
+
+                if (data.downloadUrl) {
+                    status.textContent = "Success! Downloading...";
+                    status.classList.remove('hidden');
+                    window.location.href = data.downloadUrl;
+                }
+            } catch (err) {
+                status.textContent = err.message;
+                status.classList.remove('hidden');
+                status.classList.replace('text-blue-400', 'text-red-400');
+                status.classList.replace('bg-blue-500/10', 'bg-red-500/10');
+            } finally {
+                btn.textContent = "Download Now";
+                btn.disabled = false;
+            }
+        }
+        
